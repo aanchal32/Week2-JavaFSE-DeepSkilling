@@ -1,0 +1,195 @@
+{
+  "info": {
+    "name": "Spring Data JPA Demo - Employee API",
+    "description": "Complete Postman collection for the Employee Management REST API. Demonstrates JPA, Hibernate, and Spring Data JPA concepts.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Create Employee",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/employees",
+          "host": ["{{base_url}}"],
+          "path": ["employees"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"department\": \"Engineering\",\n  \"salary\": 90000.00\n}"
+        },
+        "description": "Create a new employee. Returns 201 Created with the employee data including the generated ID."
+      },
+      "response": [
+        {
+          "name": "Success - 201 Created",
+          "status": "Created",
+          "code": 201,
+          "body": "{\n  \"success\": true,\n  \"message\": \"Employee created successfully\",\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"John Doe\",\n    \"email\": \"john.doe@example.com\",\n    \"department\": \"Engineering\",\n    \"salary\": 90000.00\n  },\n  \"timestamp\": \"2024-01-15T10:30:00\"\n}"
+        },
+        {
+          "name": "Error - 409 Conflict (Duplicate Email)",
+          "status": "Conflict",
+          "code": 409,
+          "body": "{\n  \"success\": false,\n  \"message\": \"An employee with email 'john.doe@example.com' already exists\",\n  \"timestamp\": \"2024-01-15T10:30:00\"\n}"
+        },
+        {
+          "name": "Error - 400 Validation Failed",
+          "status": "Bad Request",
+          "code": 400,
+          "body": "{\n  \"success\": false,\n  \"message\": \"Validation failed\",\n  \"data\": {\n    \"email\": \"Email must be a valid email address\",\n    \"salary\": \"Salary must be a positive value\"\n  },\n  \"timestamp\": \"2024-01-15T10:30:00\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "2. Get All Employees",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/employees",
+          "host": ["{{base_url}}"],
+          "path": ["employees"]
+        },
+        "description": "Retrieve a list of all employees."
+      },
+      "response": [
+        {
+          "name": "Success - 200 OK",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"success\": true,\n  \"message\": \"Employees retrieved successfully\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"John Doe\",\n      \"email\": \"john.doe@example.com\",\n      \"department\": \"Engineering\",\n      \"salary\": 90000.00\n    },\n    {\n      \"id\": 2,\n      \"name\": \"Jane Smith\",\n      \"email\": \"jane.smith@example.com\",\n      \"department\": \"Marketing\",\n      \"salary\": 75000.00\n    }\n  ],\n  \"timestamp\": \"2024-01-15T10:30:00\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "3. Get Employee by ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/employees/1",
+          "host": ["{{base_url}}"],
+          "path": ["employees", "1"]
+        },
+        "description": "Retrieve a single employee by their ID."
+      },
+      "response": [
+        {
+          "name": "Success - 200 OK",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"success\": true,\n  \"message\": \"Employee retrieved successfully\",\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"John Doe\",\n    \"email\": \"john.doe@example.com\",\n    \"department\": \"Engineering\",\n    \"salary\": 90000.00\n  },\n  \"timestamp\": \"2024-01-15T10:30:00\"\n}"
+        },
+        {
+          "name": "Error - 404 Not Found",
+          "status": "Not Found",
+          "code": 404,
+          "body": "{\n  \"success\": false,\n  \"message\": \"Employee not found with id: 999\",\n  \"timestamp\": \"2024-01-15T10:30:00\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "4. Update Employee",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/employees/1",
+          "host": ["{{base_url}}"],
+          "path": ["employees", "1"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john.doe.updated@example.com\",\n  \"department\": \"Engineering\",\n  \"salary\": 95000.00\n}"
+        },
+        "description": "Update all fields of an existing employee."
+      },
+      "response": [
+        {
+          "name": "Success - 200 OK",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"success\": true,\n  \"message\": \"Employee updated successfully\",\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"John Doe\",\n    \"email\": \"john.doe.updated@example.com\",\n    \"department\": \"Engineering\",\n    \"salary\": 95000.00\n  },\n  \"timestamp\": \"2024-01-15T10:30:00\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "5. Delete Employee",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{base_url}}/employees/1",
+          "host": ["{{base_url}}"],
+          "path": ["employees", "1"]
+        },
+        "description": "Delete an employee by ID."
+      },
+      "response": [
+        {
+          "name": "Success - 200 OK",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"success\": true,\n  \"message\": \"Employee deleted successfully\",\n  \"timestamp\": \"2024-01-15T10:30:00\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "6. Get Employees by Department",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/employees/department/Engineering",
+          "host": ["{{base_url}}"],
+          "path": ["employees", "department", "Engineering"]
+        },
+        "description": "Get all employees in a specific department. Uses Spring Data JPA derived query: findByDepartment()"
+      },
+      "response": [
+        {
+          "name": "Success - 200 OK",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"success\": true,\n  \"message\": \"Employees in department 'Engineering' retrieved successfully\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"John Doe\",\n      \"email\": \"john.doe@example.com\",\n      \"department\": \"Engineering\",\n      \"salary\": 90000.00\n    }\n  ],\n  \"timestamp\": \"2024-01-15T10:30:00\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "7. Get High Salary Employees",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/employees/highsalary/80000",
+          "host": ["{{base_url}}"],
+          "path": ["employees", "highsalary", "80000"]
+        },
+        "description": "Get all employees with salary greater than the specified amount. Uses Spring Data JPA derived query: findBySalaryGreaterThan()"
+      },
+      "response": [
+        {
+          "name": "Success - 200 OK",
+          "status": "OK",
+          "code": 200,
+          "body": "{\n  \"success\": true,\n  \"message\": \"Employees with salary greater than 80000.0 retrieved successfully\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"name\": \"John Doe\",\n      \"email\": \"john.doe@example.com\",\n      \"department\": \"Engineering\",\n      \"salary\": 90000.00\n    }\n  ],\n  \"timestamp\": \"2024-01-15T10:30:00\"\n}"
+        }
+      ]
+    }
+  ]
+}
